@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>CineList</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎬 CineList</h1>
+    <p>Organize o que quer ver, avalie o que já viu ⭐</p>
+    <button class="btn" onclick="openModal()">+ Adicionar Filme/Série</button>
+  </header>
+
+  <div class="tabs">
+    <div class="tab active" onclick="setFilter('watch', this)">👁 Para assistir</div>
+    <div class="tab" onclick="setFilter('seen', this)">⭐ Assistido</div>
+  </div>
+
+  <div class="container">
+    <div class="grid" id="list"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3>Adicionar Filme/Série</h3>
+      <input id="title" placeholder="Título">
+      <input id="year" placeholder="Ano">
+      <input id="genre" placeholder="Gênero">
+      <input id="director" placeholder="Direção">
+      <textarea id="synopsis" placeholder="Sinopse"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn gray" onclick="closeModal()">Cancelar</button>
+        <button class="btn" onclick="addMovie()">Adicionar Filme</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
